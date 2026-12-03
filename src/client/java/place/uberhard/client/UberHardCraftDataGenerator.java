@@ -2,6 +2,8 @@ package place.uberhard.client;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import place.uberhard.client.DataGenProviders.*;
 
 public class UberHardCraftDataGenerator implements DataGeneratorEntrypoint {
@@ -15,6 +17,13 @@ public class UberHardCraftDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(UberItemTagProvider::new);
 		pack.addProvider(UberBlockTagProvider::new);
 		pack.addProvider(UberRecipeProvider::new);
+		pack.addProvider(UberBlockTransformerProvider::new);
+		pack.addProvider(UberBlockLootTableProvider::new);
 
+	}
+
+	@Override
+	public void buildRegistry(RegistrySetBuilder registryBuilder) {
+		registryBuilder.add(Registries.BLOCK_TRANSFORMER, UberBlockTransformerProvider::bootstrap);
 	}
 }

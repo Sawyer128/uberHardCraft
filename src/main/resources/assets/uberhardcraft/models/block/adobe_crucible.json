@@ -1,0 +1,7 @@
+{
+  "parent": "uberhardcraft:block/crucible",
+  "textures": {
+    "0": "uberhardcraft:block/adobe_crucible",
+    "particle": "uberhardcraft:block/adobe_crucible"
+  }
+}

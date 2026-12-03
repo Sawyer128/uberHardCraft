@@ -1,0 +1,327 @@
+{
+  "variants": {
+    "facing=east,lit=false,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_full",
+      "y": 270
+    },
+    "facing=east,lit=false,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_empty",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_full",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_empty",
+      "y": 270
+    },
+
+    "facing=north,lit=false,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_full",
+      "y": 180
+    },
+    "facing=north,lit=false,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_empty",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_full",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_empty",
+      "y": 180
+    },
+
+    "facing=west,lit=false,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_full",
+      "y": 90
+    },
+    "facing=west,lit=false,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_empty",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_full",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_empty",
+      "y": 90
+    },
+
+    "facing=south,lit=false,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_full"
+    },
+    "facing=south,lit=false,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_off_empty"
+    },
+    "facing=south,lit=true,bstage=0,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_full"
+    },
+    "facing=south,lit=true,bstage=0,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_singed_lit_empty"
+    },
+
+
+    "facing=east,lit=false,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_full",
+      "y": 270
+    },
+    "facing=east,lit=false,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_empty",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_full",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_empty",
+      "y": 270
+    },
+
+    "facing=north,lit=false,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_full",
+      "y": 180
+    },
+    "facing=north,lit=false,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_empty",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_full",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_empty",
+      "y": 180
+    },
+
+    "facing=west,lit=false,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_full",
+      "y": 90
+    },
+    "facing=west,lit=false,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_empty",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_full",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_empty",
+      "y": 90
+    },
+
+    "facing=south,lit=false,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_full"
+    },
+    "facing=south,lit=false,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_off_empty"
+    },
+    "facing=south,lit=true,bstage=1,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_full"
+    },
+    "facing=south,lit=true,bstage=1,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_burned_lit_empty"
+    },
+
+
+    "facing=east,lit=false,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_full",
+      "y": 270
+    },
+    "facing=east,lit=false,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_empty",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_full",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_empty",
+      "y": 270
+    },
+
+    "facing=north,lit=false,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_full",
+      "y": 180
+    },
+    "facing=north,lit=false,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_empty",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_full",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_empty",
+      "y": 180
+    },
+
+    "facing=west,lit=false,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_full",
+      "y": 90
+    },
+    "facing=west,lit=false,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_empty",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_full",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_empty",
+      "y": 90
+    },
+
+    "facing=south,lit=false,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_full"
+    },
+    "facing=south,lit=false,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_off_empty"
+    },
+    "facing=south,lit=true,bstage=2,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_full"
+    },
+    "facing=south,lit=true,bstage=2,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_charred_lit_empty"
+    },
+
+
+    "facing=east,lit=false,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_full",
+      "y": 270
+    },
+    "facing=east,lit=false,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_empty",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_full",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_empty",
+      "y": 270
+    },
+
+    "facing=north,lit=false,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_full",
+      "y": 180
+    },
+    "facing=north,lit=false,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_empty",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_full",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_empty",
+      "y": 180
+    },
+
+    "facing=west,lit=false,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_full",
+      "y": 90
+    },
+    "facing=west,lit=false,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_empty",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_full",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_empty",
+      "y": 90
+    },
+
+    "facing=south,lit=false,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_full"
+    },
+    "facing=south,lit=false,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_off_empty"
+    },
+    "facing=south,lit=true,bstage=3,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_full"
+    },
+    "facing=south,lit=true,bstage=3,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_scorched_lit_empty"
+    },
+
+
+    "facing=east,lit=false,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 270
+    },
+    "facing=east,lit=false,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 270
+    },
+    "facing=east,lit=true,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 270
+    },
+
+    "facing=north,lit=false,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 180
+    },
+    "facing=north,lit=false,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 180
+    },
+    "facing=north,lit=true,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 180
+    },
+
+    "facing=west,lit=false,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 90
+    },
+    "facing=west,lit=false,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full",
+      "y": 90
+    },
+    "facing=west,lit=true,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty",
+      "y": 90
+    },
+
+    "facing=south,lit=false,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full"
+    },
+    "facing=south,lit=false,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty"
+    },
+    "facing=south,lit=true,bstage=4,crucible=true": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_full"
+    },
+    "facing=south,lit=true,bstage=4,crucible=false": {
+      "model": "uberhardcraft:block/kiln_campfire_incinerated_off_empty"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "uberhardcraft:block/template_kiln_campfire_burned_off",
+  "textures": {
+    "kiln": "uberhardcraft:block/kiln_empty"
+  }
+}

@@ -3,7 +3,7 @@
 	"package": "place.uberhard.mixins",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+      "CampfireMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

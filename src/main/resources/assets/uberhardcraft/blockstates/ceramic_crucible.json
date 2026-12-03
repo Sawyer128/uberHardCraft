@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hot=true": {
+      "model": "uberhardcraft:block/ceramic_crucible"
+    },
+    "hot=false": {
+      "model": "uberhardcraft:block/ceramic_crucible"
+    }
+  }
+}

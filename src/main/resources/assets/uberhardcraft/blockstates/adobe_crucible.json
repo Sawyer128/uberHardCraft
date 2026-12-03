@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hot=true": {
+      "model": "uberhardcraft:block/adobe_crucible"
+    },
+    "hot=false": {
+      "model": "uberhardcraft:block/adobe_crucible"
+    }
+  }
+}

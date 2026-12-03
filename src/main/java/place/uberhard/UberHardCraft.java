@@ -8,10 +8,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import place.uberhard.component.ComponentWithTooltip;
-import place.uberhard.reg.UberComponents;
-import place.uberhard.reg.UberItemIds;
-import place.uberhard.reg.UberItems;
-import place.uberhard.reg.UberRecipes;
+import place.uberhard.reg.*;
 
 public class UberHardCraft implements ModInitializer {
 	public static final String MOD_ID = "uberhardcraft";
@@ -27,8 +24,21 @@ public class UberHardCraft implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+
+		//[13:40:37] [Server thread/WARN] (TranslationConventionLogWarnings)
+		//	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+		//	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+		//	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+		//	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+		//	Default is `SHORT`.
+
 		UberItemIds.init();
 		UberItems.init();
+
+		UberBlockItemIds.init();
+		UberBlocks.init();
+		UberBlockEntities.init();
+
 		UberComponents.init();
 		UberRecipes.init();
 
