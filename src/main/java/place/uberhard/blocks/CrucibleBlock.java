@@ -2,18 +2,13 @@ package place.uberhard.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -21,11 +16,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -33,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
-import place.uberhard.UberHardCraft;
+import place.uberhard.data.CrucibleMappings;
 import place.uberhard.data.CrucibleType;
 
 public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
@@ -46,14 +41,12 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 7.0, 12.0);
 
-    public static final TagKey<Item> MELTABLE = TagKey.create(Registries.ITEM, UberHardCraft.id("meltable"));
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(HOT, WATERLOGGED);
     }
 
-    public CrucibleBlock(float multiplier, Integer slots, CrucibleType type, Properties properties) {
+    public CrucibleBlock(float multiplier, Integer slots, CrucibleType type, BlockBehaviour.Properties properties) {
         super(properties.noOcclusion().sound(SoundType.DECORATED_POT).lightLevel(blockState -> blockState.getValue(CrucibleBlock.HOT) ? 5 : 0));
         this.multipler = multiplier;
         this.slots = slots;
@@ -66,49 +59,55 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
         return new CrucibleBlockEntity(pos, state);
     }
 
-    public int getSlots() { return slots; }
+    public int getSlots() {
+        return slots;
+    }
 
     public float getMultipler() {
         return multipler;
     }
 
+    // Works with block entity to store items when interacting
+
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 
-        if (!(world.getBlockEntity(pos) instanceof CrucibleBlockEntity crucibleBlockEntity)) {
-            return InteractionResult.PASS;
-        }
+        if (!(world.getBlockEntity(pos) instanceof CrucibleBlockEntity crucibleBlockEntity) || state.getValue(CrucibleBlock.HOT)) return InteractionResult.PASS;
 
-        if (world.isClientSide()) {
-            return InteractionResult.CONSUME;
-        }
-
-        ItemStack crucibleItem = crucibleBlockEntity.getTheItem();
-
-        // For the future, it would be cool if you could put different items that turn into the same metal into one crucible
-
-        if (!player.getItemInHand(hand).isEmpty() && stack.is(MELTABLE) && !state.getValue(HOT) && !(crucibleItem.count() == slots) && (crucibleItem.isEmpty() || ItemStack.isSameItemSameComponents(crucibleItem, stack) && crucibleItem.getCount() < crucibleItem.getMaxStackSize())) {
-
-            //UberHardCraft.LOGGER.info("PUT INTO CRUCIBLE slots: " + slots + "   item: " + crucibleItem + "   blockent: " + crucibleBlockEntity);
-
-            ItemStack givenItem = stack.consumeAndReturn(1, player);
-
-            if (crucibleBlockEntity.isEmpty()) {
-                crucibleBlockEntity.setTheItem(givenItem);
-            } else {
-                crucibleItem.grow(1);
+        if (crucibleBlockEntity.isEmpty() && crucibleBlockEntity.metalType == null) {
+            for (CrucibleMappings.MetalType type: CrucibleMappings.MetalType.values()) {
+                if (type.map.containsKey(stack.getItem())) {
+                    if (world.isClientSide()) return InteractionResult.CONSUME;
+                    else {
+                        crucibleBlockEntity.metalType = type;
+                        return insertItemAndReturn(crucibleBlockEntity, 0, stack, world, player, pos);
+                    }
+                }
             }
-
-            world.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 0.7F + 0.5F);
-            crucibleBlockEntity.setChanged();
-            world.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-            player.swing(hand, SwingAnimation.DEFAULT, true);
-            return InteractionResult.SUCCESS;
         } else {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            int slot = crucibleBlockEntity.nextOpenSlot();
+            if (crucibleBlockEntity.metalType.map.containsKey(stack.getItem()) && slot >= 0) {
+                if (world.isClientSide()) return InteractionResult.CONSUME;
+                else {
+                    return insertItemAndReturn(crucibleBlockEntity, slot, stack, world, player, pos);
+                }
+            }
         }
+        return InteractionResult.PASS;
     }
 
+    private InteractionResult.Success insertItemAndReturn(CrucibleBlockEntity crucibleBlockEntity, int slot, ItemStack stack, Level level, Player player, BlockPos pos) {
+
+        ItemStack singleStack = stack.consumeAndReturn(1, player);
+
+        crucibleBlockEntity.setItem(slot, singleStack);
+        level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 0.7F + 0.5F);
+        crucibleBlockEntity.moltenScore = crucibleBlockEntity.getNewMoltenScore(crucibleBlockEntity.getItems(), singleStack, crucibleBlockEntity.metalType);
+        crucibleBlockEntity.setChanged();
+        level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+
+        return InteractionResult.SUCCESS_SERVER;
+    }
 
     // Sets the shape and outline shape
 
@@ -117,7 +116,7 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
         return SHAPE;
     }
 
-    // Code handling waterlogging and water logic
+    // Methods to handle waterlogging
 
     @Override
     public @Nullable BlockState getStateForPlacement(final BlockPlaceContext context) {
@@ -127,7 +126,7 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
         return this.defaultBlockState()
                 .setValue(WATERLOGGED, replacedWater)
                 .setValue(HOT, false);
-                // Would be cool if it played a quench sound and had effects if its hot
+        // Cool if it played a quench sound with smoke particles if it's hot but replacing water
     }
 
     @Override
@@ -173,6 +172,5 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
     protected FluidState getFluidState(final BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
-
 
 }

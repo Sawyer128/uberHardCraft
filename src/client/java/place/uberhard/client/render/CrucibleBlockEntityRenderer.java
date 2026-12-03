@@ -1,7 +1,6 @@
 package place.uberhard.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -9,18 +8,17 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import place.uberhard.blocks.CrucibleBlock;
 import place.uberhard.blocks.CrucibleBlockEntity;
-import place.uberhard.client.UberHardCraftClient;
+import place.uberhard.data.CrucibleMappings;
 
 import java.util.List;
 
@@ -41,47 +39,58 @@ public class CrucibleBlockEntityRenderer implements BlockEntityRenderer<Crucible
     public void extractRenderState(CrucibleBlockEntity blockEntity, CrucibleBlockEntityRenderState state, float tickProgress, Vec3 cameraPos, ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, tickProgress, cameraPos, crumblingOverlay);
         state.setHot(blockEntity.getBlockState().getValue(CrucibleBlock.HOT));
-        state.setSlots(blockEntity.slots);
-        state.setItem(blockEntity.getTheItem());
+        state.setSeed((int)blockEntity.getBlockPos().asLong());
+        state.setItems(blockEntity.getItems());
 
-        int seed = (int)blockEntity.getBlockPos().asLong();
+        state.moltenScore = blockEntity.moltenScore;
+        state.level = blockEntity.getLevel();
+        state.metalType = blockEntity.metalType;
+
+        /*
         ItemStackRenderState itemState = new ItemStackRenderState();
         this.itemModelResolver.updateForTopItem(itemState, (ItemStack)blockEntity.getTheItem(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, seed);
         state.setItemState(itemState);
+         */
+
 
     }
 
     @Override
     public void submit(CrucibleBlockEntityRenderState state, PoseStack matrices, SubmitNodeCollector queue, CameraRenderState cameraState) {
 
-        boolean hot = state.getHot();
-        int slots = state.getSlots();
-        ItemStack item = state.getItem();
-        ItemStackRenderState itemState = state.getItemState();
+        NonNullList<ItemStack> items = state.getItems();
 
-        if (!item.isEmpty()) {
+        if (!items.isEmpty()) {
 
             float offsetHeight = 0.125F;
-            float dh = (0.4375F- offsetHeight)/slots;
+            float heightPerScore = 0.015625F; // 0.03125F;
+            float moltenHeight = Math.min(0.0625F+(heightPerScore*state.moltenScore)+0.001F, 0.42F);
             float h = 0.05F;
 
-            if (!hot) {
+            CrucibleMappings.MetalType metalType = state.metalType;
 
-                for (int slot = 0; slot < item.count(); slot++) {
+            if (!state.getHot()) {
+
+                for (int slot = 0; slot < items.size(); slot++) {
                     matrices.pushPose();
                     matrices.translate(0.5F, offsetHeight + (h * slot), 0.5F);
                     matrices.scale(0.325F, 0.325F, 0.325F);
                     matrices.rotateDegrees(Axis.XP, 90.0F);
+                    matrices.rotate(Axis.ZP, (slot * 137.508F) % 360.0F);
+                    ItemStackRenderState itemState = new ItemStackRenderState();
+                    this.itemModelResolver.updateForTopItem(itemState, items.get(slot), ItemDisplayContext.FIXED, state.level, null, state.getSeed());
                     itemState.submit(matrices, queue, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
                     matrices.popPose();
                 }
-            } else {
 
-                List<Integer> color = CrucibleBlockEntityRenderState.LIQUID_ORE_COLORS.get(item.getItem());
+            } else if (metalType != null) {
+
+                // UberHardCraftClient.LOGGER.info("hear ye hear ye " + state.moltenScore + " " + moltenHeight);
+
+                List<Integer> color = CrucibleBlockEntityRenderState.LIQUID_ORE_COLORS.get(metalType);
 
                 matrices.pushPose();
-                matrices.translate(0.5F, offsetHeight + dh*item.count(), 0.5F);
-
+                matrices.translate(0.5F, moltenHeight, 0.5F);
                 matrices.scale(0.25F, 1.0F, 0.25F);
 
                 queue.submitCustomGeometry(
@@ -95,7 +104,7 @@ public class CrucibleBlockEntityRenderer implements BlockEntityRenderer<Crucible
                         }
                 );
 
-                if (offsetHeight + dh*item.count() > 0.1875) {
+                if (moltenHeight > 0.1875) {
 
                     // written by chat gpt
 

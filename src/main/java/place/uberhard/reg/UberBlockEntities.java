@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import place.uberhard.UberHardCraft;
 import place.uberhard.blocks.CrucibleBlockEntity;
 import place.uberhard.blocks.KilnCampfireBlockEntity;
-import place.uberhard.blocks.cCrucibleBlockEntity;
 
 public class UberBlockEntities {
 
@@ -18,10 +17,7 @@ public class UberBlockEntities {
             register("kiln_campfire", KilnCampfireBlockEntity::new, UberBlocks.KILN_CAMPFIRE);
 
     public static final BlockEntityType<CrucibleBlockEntity> CRUCIBLE_BLOCK_ENTITY =
-           register("crucible", CrucibleBlockEntity::new, UberBlocks.CERAMIC_CRUCIBLE);
-
-    public static BlockEntityType<cCrucibleBlockEntity> cCRUCIBLE_BLOCK_ENTITY =
-            register("kcrucible", cCrucibleBlockEntity::new, UberBlocks.ADOBE_CRUCIBLE);;
+           register("crucible", CrucibleBlockEntity::new, UberBlocks.CERAMIC_CRUCIBLE, UberBlocks.ADOBE_CRUCIBLE);
 
 
     private static <T extends BlockEntity> BlockEntityType<T> register(

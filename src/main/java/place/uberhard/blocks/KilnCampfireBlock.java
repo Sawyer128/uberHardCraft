@@ -5,6 +5,8 @@ package place.uberhard.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
@@ -17,6 +19,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +46,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+import place.uberhard.UberHardCraft;
 import place.uberhard.reg.UberBlocks;
+import place.uberhard.reg.UberComponents;
+import place.uberhard.reg.UberItems;
+
+import java.util.stream.Collectors;
 
 public class KilnCampfireBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
@@ -92,10 +100,62 @@ public class KilnCampfireBlock extends BaseEntityBlock implements SimpleWaterlog
             level.setBlockAndUpdate(pos, state.setValue(LIT, false));
             itemStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
             return InteractionResult.SUCCESS;
-        } else {
+        } else if (itemStack.is(ItemTags.LOGS_THAT_BURN) && state.getValue(BURNSTAGE) > 0) {
+            level.setBlockAndUpdate(pos, state.setValue(BURNSTAGE, state.getValue(BURNSTAGE) - 1));
+            level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+            itemStack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        } else if (itemStack.is(UberItems.TONGS) && level.getBlockEntity(pos) instanceof KilnCampfireBlockEntity kilnCampfire) {
+            if (!state.getValue(FILLED) && itemStack.has(UberComponents.CRUCIBLE_TYPE)) {
+
+                DataComponentMap components = DataComponentMap.builder()
+                        .set(UberComponents.CRUCIBLE_TYPE, itemStack.get(UberComponents.CRUCIBLE_TYPE))
+                        .set(DataComponents.BLOCK_STATE, itemStack.get(DataComponents.BLOCK_STATE))
+                        .set(DataComponents.BLOCK_ENTITY_DATA, itemStack.get(DataComponents.BLOCK_ENTITY_DATA))
+                        .build();
+                kilnCampfire.setComponents(components);
+
+                itemStack.remove(UberComponents.CRUCIBLE_TYPE);
+                itemStack.remove(DataComponents.BLOCK_STATE);
+                itemStack.remove(DataComponents.BLOCK_ENTITY_DATA);
+                itemStack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+
+                kilnCampfire.setChanged();
+
+                level.setBlockAndUpdate(pos, state.setValue(FILLED, true));
+                level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+                level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 1.0F);
+
+                return InteractionResult.SUCCESS;
+            } else if (state.getValue(FILLED) && !itemStack.has(UberComponents.CRUCIBLE_TYPE)) {
+                itemStack.applyComponents(kilnCampfire.components());
+
+                kilnCampfire.setComponents(DataComponentMap.EMPTY);
+                kilnCampfire.setChanged();
+
+                level.setBlockAndUpdate(pos, state.setValue(FILLED, false));
+                level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+                level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 1.0F);
+
+                return InteractionResult.SUCCESS;
+            } else {
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
+            }
+        }
+        else {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
     }
+
+    /*
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        UberHardCraft.LOGGER.info("yo " + level.getBlockEntity(pos).components().stream()
+                .map(component -> component.type() + " = " + component.value())
+                .collect(Collectors.joining("\n")));
+        return InteractionResult.PASS;
+    }
+    */
 
     @Override
     public @Nullable BlockState getStateForPlacement(final BlockPlaceContext context) {
@@ -205,6 +265,19 @@ public class KilnCampfireBlock extends BaseEntityBlock implements SimpleWaterlog
     @Override
     protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
         return SHAPE;
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+
+        if (level.isClientSide()) return;
+
+        if(state.getValue(LIT) && state.getValue(BURNSTAGE) == 4) {
+            level.setBlockAndUpdate(pos, state.setValue(LIT, false));
+            level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+        }
     }
 
     /*public static boolean canLight(final BlockState state) {

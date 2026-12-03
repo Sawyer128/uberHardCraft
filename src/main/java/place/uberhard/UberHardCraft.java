@@ -13,6 +13,30 @@ import place.uberhard.reg.*;
 public class UberHardCraft implements ModInitializer {
 	public static final String MOD_ID = "uberhardcraft";
 
+	/*
+
+        /\ \__                         /\  _`\ /\  __`\
+        \ \ ,_\   ___                  \ \ \/\ \ \ \/\ \
+         \ \ \/  / __`\     _______     \ \ \ \ \ \ \ \ \
+          \ \ \_/\ \L\ \   /\______\     \ \ \_\ \ \ \_\ \
+           \ \__\ \____/   \/______/      \ \____/\ \_____\
+            \/__/\/___/                    \/___/  \/_____/
+
+
+        KilnCampfireBlockEntity.java needs logic for smelting the stuff in the crucible
+        when inner crucible FINISHED smelting, make it sounds like LAVA!!!!!!!!!!!!!!!!!
+        also the hot crucible should sound like LAVA!!!!!!!!!!!! as well.
+
+        ex.
+
+        TypedEntityData<?> data = getComponents().get(DataComponents.BLOCK_ENTITY_DATA);
+        CompoundTag tag = data.copyTag();
+        ListTag items = tag.getList("Items", Tag.TAG_COMPOUND);
+
+	 */
+
+
+
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
 	// That way, it's clear which mod wrote info, warnings, and errors.

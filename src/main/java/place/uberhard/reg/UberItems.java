@@ -5,8 +5,10 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +31,8 @@ public class UberItems {
 
         return item;
     }
+
+    public static final TagKey<Item> TONGS = TagKey.create(Registries.ITEM, UberHardCraft.id("tongs_items"));
 
     // affixed update
     // Items to add: cloth, hoglin tusk, wither bone, sturdy cane

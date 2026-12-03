@@ -7,14 +7,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import place.uberhard.blocks.CrucibleBlock;
 import place.uberhard.blocks.KilnCampfireBlock;
-import place.uberhard.blocks.cCrucibleBlock;
 import place.uberhard.data.CrucibleType;
 
 import java.util.function.Function;
@@ -69,7 +67,7 @@ public class UberBlocks {
 
     public static final Block ADOBE_CRUCIBLE = register(
             UberBlockItemIds.ADOBE_CRUCIBLE,
-            p -> new cCrucibleBlock(0.5F, 5, CrucibleType.ADOBE, p),
+            p -> new CrucibleBlock(0.5F, 5, CrucibleType.ADOBE, p),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_YELLOW)
     );

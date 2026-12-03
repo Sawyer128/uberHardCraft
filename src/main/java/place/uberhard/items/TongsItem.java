@@ -9,27 +9,18 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import place.uberhard.blocks.CrucibleBlock;
 import place.uberhard.blocks.CrucibleBlockEntity;
-import place.uberhard.blocks.cCrucibleBlock;
-import place.uberhard.blocks.cCrucibleBlockEntity;
 import place.uberhard.data.CrucibleMappings;
 import place.uberhard.data.CrucibleType;
 import place.uberhard.reg.UberComponents;
-
-import javax.xml.crypto.Data;
-import java.util.HashMap;
-import java.util.Map;
 
 public class TongsItem extends Item {
 
@@ -75,7 +66,7 @@ public class TongsItem extends Item {
 
             if (!level.setBlock(lookPos, newState, 3)) return InteractionResult.PASS;
 
-            if (level.getBlockEntity(lookPos) instanceof cCrucibleBlockEntity crucible) {
+            if (level.getBlockEntity(lookPos) instanceof CrucibleBlockEntity crucible) {
                 TypedEntityData<BlockEntityType<?>> data = itemStack.get(DataComponents.BLOCK_ENTITY_DATA);
 
                 if (data != null) {
@@ -93,7 +84,7 @@ public class TongsItem extends Item {
 
         } else if (!itemStack.has(UberComponents.CRUCIBLE_TYPE)){
 
-            if (state.getBlock() instanceof cCrucibleBlock crucibleBlock && level.getBlockEntity(pos) instanceof cCrucibleBlockEntity crucibleEntity) {
+            if (state.getBlock() instanceof CrucibleBlock crucibleBlock && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucibleEntity) {
 
                 itemStack.set(UberComponents.CRUCIBLE_TYPE, crucibleBlock.type);
 
