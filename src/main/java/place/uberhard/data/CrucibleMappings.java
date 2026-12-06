@@ -29,21 +29,17 @@ public class CrucibleMappings {
     // public static List<Map<Item, Integer>> MELTABLES = List.of(IRON_MELTABLES, COPPER_MELTABLES);
 
     public enum MetalType {
-        Iron(CrucibleMappings.IRON_MELTABLES),
-        Copper(CrucibleMappings.COPPER_MELTABLES);
+        Iron(CrucibleMappings.IRON_MELTABLES, 200, 3),
+        Copper(CrucibleMappings.COPPER_MELTABLES, 40, 1);
 
         public final Map<Item, Integer> map;
 
-        MetalType(Map<Item, Integer> map) {
-            this.map = map;
-        }
+        public final int heatRate; // ticks needed to melt 1 point (1 raw)
+        public final int meltingPoint; // 1 = 1 campfires worth of heat
 
-        public MetalType typeOf(Map<Item, Integer> map) {
-            for (MetalType type: MetalType.values()) {
-                if (type.map == map) return type;
-            }
-            return null;
-        }
+        // for now its 1 second per campfire (and campfires only way to heat so always the same value.)
+
+        MetalType(Map<Item, Integer> map, int heatRate, int meltingPoint) { this.map = map; this.heatRate = heatRate; this.meltingPoint = meltingPoint; }
 
 
     }

@@ -2,6 +2,7 @@ package place.uberhard.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -28,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+import place.uberhard.UberHardCraft;
 import place.uberhard.data.CrucibleMappings;
 import place.uberhard.data.CrucibleType;
 
@@ -171,6 +173,33 @@ public class CrucibleBlock extends BaseEntityBlock implements SimpleWaterloggedB
     @Override
     protected FluidState getFluidState(final BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
+        if (state.getValue(HOT) && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucibleBlockEntity && !crucibleBlockEntity.isEmpty()) {
+
+            if (random.nextInt(50) == 0) {
+                double xx = pos.getX() + 0.5;
+                double yy = pos.getY() + 0.5;
+                double zz = pos.getZ() + 0.5;
+                level.addParticle(ParticleTypes.LAVA, xx, yy, zz, 0.0, 0.0, 0.0);
+                level.playLocalSound(xx, yy, zz, SoundEvents.LAVA_POP, SoundSource.AMBIENT, 0.1F + random.nextFloat() * 0.1F, 0.9F + random.nextFloat() * 0.15F, false);
+            }
+
+            if (random.nextInt(100) == 0) {
+                level.playLocalSound(
+                        pos.getX(),
+                        pos.getY(),
+                        pos.getZ(),
+                        SoundEvents.LAVA_AMBIENT,
+                        SoundSource.BLOCKS,
+                        0.1F + random.nextFloat() * 0.05F,
+                        1.0F + random.nextFloat() * 0.15F,
+                        false
+                );
+            }
+        }
     }
 
 }

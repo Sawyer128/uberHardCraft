@@ -27,6 +27,8 @@ public class UberHardCraft implements ModInitializer {
         when inner crucible FINISHED smelting, make it sounds like LAVA!!!!!!!!!!!!!!!!!
         also the hot crucible should sound like LAVA!!!!!!!!!!!! as well.
 
+        Gonna have to calculate the time to melt the metal in the crucible and send it to the others........
+
         ex.
 
         TypedEntityData<?> data = getComponents().get(DataComponents.BLOCK_ENTITY_DATA);
